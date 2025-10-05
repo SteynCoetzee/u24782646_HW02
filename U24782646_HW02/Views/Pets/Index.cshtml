@@ -1,0 +1,96 @@
+﻿@model IEnumerable<u24782646_HW02.Models.Pet>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Pets Available</h2>
+
+@using (Html.BeginForm("Index", "Pets", FormMethod.Get))
+{
+    <div class="form-inline" style="margin-bottom:20px;">
+        <label style="margin-right:6px;">Type:</label>
+        @Html.DropDownList(
+            "type",
+            (ViewBag.Types as SelectList) ?? new SelectList(Enumerable.Empty<string>()),
+            "All",
+            new { @class = "form-control", style = "margin-right:12px;" }
+        )
+
+        <label style="margin-right:6px;">Breed:</label>
+        @Html.DropDownList(
+            "breed",
+            (ViewBag.Breeds as SelectList) ?? new SelectList(Enumerable.Empty<string>()),
+            "All",
+            new { @class = "form-control", style = "margin-right:12px;" }
+        )
+
+        <label style="margin-right:6px;">Location:</label>
+        @Html.DropDownList(
+            "location",
+            (ViewBag.Locations as SelectList) ?? new SelectList(Enumerable.Empty<string>()),
+            "All",
+            new { @class = "form-control", style = "margin-right:12px;" }
+        )
+
+        <label style="margin-right:6px;">Search:</label>
+        <input type="text"
+               name="search"
+               value="@(ViewBag.Search ?? "")"
+               class="form-control"
+               style="margin-right:12px;" />
+
+        <button type="submit" class="btn btn-primary" style="margin-right:6px;">Search</button>
+        <a href="@Url.Action("Index","Pets")" class="btn btn-default">Clear</a>
+    </div>
+}
+
+<style>
+    /* Make all cards same height and nicely spaced */
+    .pet-card {
+        height: 360px; /* uniform height */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 15px;
+    }
+
+        .pet-card img {
+            max-height: 150px;
+            width: auto;
+            margin: 0 auto 10px auto; /* center image */
+            display: block;
+        }
+</style>
+
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-4">
+            <div class="thumbnail pet-card">
+                <!-- Pet Image -->
+                @if (!string.IsNullOrEmpty(p.ImagePath))
+                {
+                    <img src="@Url.Content(p.ImagePath)" alt="@p.Name" class="img-responsive" />
+                }
+                else
+                {
+                    <img src="~/Content/Images/No-Image.png" alt="No Image" class="img-responsive" />
+                }
+
+                <!-- Pet Info -->
+                <div>
+                    <h4>@p.Name</h4>
+                    <p>@p.Type • @p.Breed</p>
+                    <p>Location: @p.Location</p>
+                    <p>Status: @p.Status</p>
+                </div>
+
+                <!-- Adopt Button -->
+                @if (p.Status == "Available")
+                {
+                    <a href="@Url.Action("Index","Adopt", new { id = p.PetId })" class="btn btn-primary btn-block">Adopt</a>
+                }
+            </div>
+        </div>
+    }
+</div>

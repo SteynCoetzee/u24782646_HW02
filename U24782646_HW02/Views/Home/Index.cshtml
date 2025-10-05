@@ -1,0 +1,26 @@
+﻿@model IEnumerable<u24782646_HW02.Models.ViewModels.AdopterViewModel>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Welcome to RescuePet</h2>
+
+<img src="~/Content/Pictures/Adoption.jpg" Align="right" height="350" width="500"/>
+<p><strong>Pets Adopted:</strong> @ViewBag.AdoptedCount</p>
+
+<ul>
+    @foreach (var a in Model)
+    {
+        <li>@a.FirstName @a.LastName adopted @a.PetName</li>
+    }
+</ul>
+
+
+<p Align="right">
+    <h3>What we do</h3>
+    At RescuePet Adoption Clinic, we believe every animal deserves a loving home. Our mission is to rescue, rehabilitate, 
+    and rehome pets in need — giving them a second chance at happiness. On our website, you can browse through pets available 
+    for adoption, learn their unique stories, and find the perfect companion for your family. We also make it easy to support 
+    our cause through donations that go directly toward food, medical care, and shelter improvements. Whether you’re looking to 
+    adopt a furry friend, donate, or share our message, RescuePet is your gateway to making a lasting difference in the lives of animals.
+</p>

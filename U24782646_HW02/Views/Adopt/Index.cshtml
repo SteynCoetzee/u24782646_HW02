@@ -1,0 +1,95 @@
+﻿@model u24782646_HW02.Models.Pet
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center mb-4">Adopt @Model.Name</h2>
+
+<div class="container" style="max-width:800px;">
+    <div class="row">
+        <!-- LEFT: Pet Image -->
+        <div class="col-md-5 text-center">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Url.Content(Model.ImagePath)" alt="@Model.Name"
+                     style="max-width:100%; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2);" />
+            }
+            else
+            {
+                <img src="~/Content/Images/No-Image.png" alt="No Image"
+                     style="max-width:100%; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.2);" />
+            }
+        </div>
+
+        <!-- RIGHT: Pet Details -->
+        <div class="col-md-7">
+            <h3>@Model.Name</h3>
+            <p><strong>Location:</strong> @Model.Location</p>
+            <p><strong>Age:</strong> @Model.Age years</p>
+            <p><strong>Weight:</strong> @Model.Weight kg</p>
+            <p><strong>Gender:</strong> @Model.Gender</p>
+            <p><strong>Story:</strong><br />@Model.Story</p>
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- Adoption Form -->
+    <h4 class="text-center mt-4 mb-3">Adoption Form</h4>
+
+    @using (Html.BeginForm("AdoptNow", "Adopt", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.Hidden("petId", Model.PetId)
+
+        <div class="row">
+            <!-- Full Name -->
+            <div class="col-md-6 form-group mb-3">
+                <label><strong>Full Name</strong></label>
+                @Html.DropDownList("userId", (SelectList)ViewBag.Users, "-- Select User --",
+                    new { @class = "form-control", id = "userDropdown" })
+            </div>
+
+            <!-- Phone Number -->
+            <div class="col-md-6 form-group mb-3">
+                <label><strong>Phone Number</strong></label>
+                <select id="phoneDropdown" class="form-control">
+                    <option value="">-- Select Phone --</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn btn-success btn-lg">Adopt Now</button>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/Scripts/jquery-3.7.1.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#userDropdown").change(function () {
+                var userId = $(this).val();
+                var phoneDropdown = $("#phoneDropdown");
+
+                phoneDropdown.empty();
+                phoneDropdown.append($('<option>', { text: "Loading...", value: "" }));
+
+                if (userId) {
+                    $.getJSON('@Url.Action("GetPhoneNumber", "Adopt")', { userId: userId }, function (data) {
+                        phoneDropdown.empty();
+                        if (data.phone) {
+                            phoneDropdown.append($('<option>', { value: data.phone, text: data.phone }));
+                        } else {
+                            phoneDropdown.append($('<option>', { text: "No number found", value: "" }));
+                        }
+                    });
+                } else {
+                    phoneDropdown.empty();
+                    phoneDropdown.append($('<option>', { text: "-- Select Phone --", value: "" }));
+                }
+            });
+        });
+    </script>
+}

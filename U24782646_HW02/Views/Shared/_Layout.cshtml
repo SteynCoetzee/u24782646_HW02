@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title - RescuePet</title>
+
+    <!-- Bootstrap CSS from CDN -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+
+    <!-- Optional: your site CSS -->
+    <link href="~/Content/site.css" rel="stylesheet" />
+
+    <style>
+        body {
+            padding-top: 70px;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index","Home")">RescuePet</a>
+            <ul class="nav navbar-nav">
+                <li><a href="@Url.Action("Index","Pets")">Pets</a></li>
+                <li><a href="@Url.Action("Create","Post")">Post a Pet?</a></li>
+                <li><a href="@Url.Action("Index","Donate")">Donations</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - RescuePet</p>
+        </footer>
+    </div>
+
+    <!-- jQuery and Bootstrap JS from CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

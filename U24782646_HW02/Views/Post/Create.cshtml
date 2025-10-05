@@ -1,0 +1,99 @@
+﻿@model u24782646_HW02.Models.Pet
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center mb-4">Post a Pet</h2>
+
+@using (Html.BeginForm("Create", "Post", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="container" style="max-width:900px;">
+        <div class="row">
+            <!-- LEFT COLUMN -->
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label>Name of Pet</label>
+                    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Type</label>
+                    @Html.DropDownListFor(m => m.Type,
+                        (SelectList)ViewBag.Types,
+                        "-- Select Type --",
+                        new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Breed</label>
+                    @Html.DropDownListFor(m => m.Breed,
+                        (SelectList)ViewBag.Breeds,
+                        "-- Select Breed --",
+                        new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Location</label>
+                    @Html.DropDownListFor(m => m.Location,
+                        (SelectList)ViewBag.Locations,
+                        "-- Select Province --",
+                        new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Age</label>
+                    @Html.TextBoxFor(m => m.Age, new { @class = "form-control", type = "number", min = "0" })
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label>Weight (kg)</label>
+                    @Html.TextBoxFor(m => m.Weight, new
+                    {
+                        @class = "form-control",
+                        type = "number",
+                        step = "0.1",
+                        min = "0",
+                        placeholder = "Enter pet's weight (kg)"
+                    })
+                </div>
+
+                <!-- ✅ GENDER DROPDOWN -->
+                <div class="form-group mb-3">
+                    <label>Gender</label>
+                    @Html.DropDownListFor(m => m.Gender,
+                        new SelectList(new List<string> { "Male", "Female" }),
+                        "-- Select Gender --",
+                        new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Story</label>
+                    @Html.TextAreaFor(m => m.Story, new { @class = "form-control", rows = "4", placeholder = "Tell us more about the pet..." })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Pet Image</label>
+                    <input type="file" name="imageFile" class="form-control" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Posted By</label>
+                    @Html.DropDownList("PostedById",
+                        (SelectList)ViewBag.Users,
+                        "-- Select User --",
+                        new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+
+        <!-- BUTTON -->
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">Post Pet</button>
+        </div>
+    </div>
+}
